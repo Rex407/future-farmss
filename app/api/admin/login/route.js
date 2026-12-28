@@ -1,0 +1,1 @@
+export async function POST(req){const {password}=await req.json();if(!process.env.ADMIN_PASSWORD)return Response.json({error:'ADMIN_PASSWORD missing'},{status:500});if(password!==process.env.ADMIN_PASSWORD)return Response.json({error:'Wrong password'},{status:401});return Response.json({ok:true})}

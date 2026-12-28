@@ -1,0 +1,3 @@
+import './globals.css';import Link from 'next/link';
+export const metadata={title:'Future Farms Agriculture Consultancy Firm'};
+export default function Layout({children}){return(<html lang="en"><body><header><nav><Link className="logo" href="/">Future Farms<span>AGRICULTURE CONSULTANCY</span></Link><Link href="/">Home</Link><Link href="/who-we-work-with">Who We Work With</Link><Link href="/services">Services</Link><Link href="/our-approach">Our Approach</Link><Link href="/why-choose-us">Why Choose Us</Link><Link href="/our-work">Our Work</Link><Link href="/contact">Contact</Link></nav></header>{children}<footer><div><b>Future Farms Agriculture Consultancy Firm</b><p>Lilongwe, Malawi · Agricultural Extension and Advisory Services</p></div></footer></body></html>)}

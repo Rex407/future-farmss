@@ -1,0 +1,10 @@
+import Link from 'next/link';import {SERVICES} from '../../lib/services';
+export default function Page(){return(<div className="page"><div className="breadcrumb"><Link href="/">Home</Link> / Contact</div><h1>Talk to Future Farms</h1><p className="page-intro">Tell us about your farm, organisation or project — and the service you need. We will follow up with practical next steps.</p><p><span className="tag">0 enquiries received through this form</span></p>
+<div className="contact-grid"><div><h3>Contact information</h3>
+<div className="info-card"><span>📞</span><div><div className="how">PHONE</div><b>+265 999 123 456</b></div></div>
+<div className="info-card"><span>✉️</span><div><div className="how">EMAIL</div><b>hello@futurefarms.example</b></div></div>
+<div className="info-card"><span>📍</span><div><div className="how">OFFICE</div><b>Area 47, Lilongwe</b></div></div>
+<div className="info-card"><span>🕐</span><div><div className="how">HOURS</div><b>Monday – Saturday · 8:00 – 17:00</b></div></div>
+<div className="card"><h3>Before you send</h3><p>A short description of your farm, organisation or project helps us respond with useful next steps. If you already know the service you need, choose it in the form.</p><Link href="/services"><b>Browse services →</b></Link></div></div>
+<div className="enquiry"><h3 style={{fontSize:24}}>Send an enquiry</h3><p style={{color:'#bbf7d0'}}>Your enquiry is saved when you send it.</p><form><div className="form2"><label>Name *<input placeholder="Your full name" required/></label><label>Organisation<input placeholder="Organisation or farm name"/></label><label>Phone / Email<input placeholder="Phone number or email"/></label><label>District<input placeholder="Your district"/></label></div><label>Service Needed<select><option>Select a service</option>{SERVICES.map(s=>(<option key={s.id}>{s.title}</option>))}</select></label><label>Message *<textarea rows="5" placeholder="What do you need help with?" required></textarea></label><button className="btn" type="submit">✉ Send enquiry</button></form></div></div>
+<Link className="back-home" href="/">← Back to Home</Link></div>)}

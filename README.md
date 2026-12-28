@@ -1,4 +1,4 @@
-# Future Farms Next.js (copied from screenshots)
+# Future Farms Next.js 
 
 npm install
 npm run dev
