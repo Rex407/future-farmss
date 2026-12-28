@@ -123,3 +123,15 @@ img{max-width:100%}
  .search-row input{min-width:0;width:100%}
 }
 @media(max-width:480px){.stats{grid-template-columns:1fr!important}h1{font-size:29px}.logo{font-size:19px}}
+
+/* Styled Header */
+header{background:linear-gradient(135deg,#052416,#0f3d26 55%,#14532d);box-shadow:0 12px 35px rgba(5,36,22,.35);border-bottom:3px solid #ea580c}
+nav{padding:14px 22px}
+.logo{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:9px 16px;border-radius:16px;backdrop-filter:blur(8px)}
+.desktop-menu a{padding:9px 12px;border-radius:999px;font-weight:600;transition:.25s}
+.desktop-menu a:hover{background:rgba(255,255,255,.14);color:#fbbf24}
+.desktop-menu .btn{background:linear-gradient(135deg,#f97316,#ea580c);box-shadow:0 10px 24px rgba(234,88,12,.4)}
+.desktop-menu .btn:hover{background:linear-gradient(135deg,#fb923c,#f97316);color:#fff}
+.desktop-menu .socials a{padding:0}
+.hamburger{box-shadow:0 10px 24px rgba(234,88,12,.4)}
+.mobile-menu{background:linear-gradient(180deg,#0a2e1d,#052416)}
