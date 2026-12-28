@@ -15,12 +15,12 @@ function startEdit(w){setEditId(w.id);setF({title:w.title||'',description:w.desc
 async function remove(id){if(!confirm('Delete this photo?'))return;const r=await fetch('/api/works?id='+id,{method:'DELETE',headers:{'x-admin-password':pw}});if(r.ok){setMsg('Deleted');load()}else setMsg('Delete failed')}
 if(!loggedIn)return(<div className="page"><div className="breadcrumb"><Link href="/">Home</Link> / Admin</div><h1>Admin Login</h1><p className="page-intro">Login to manage Our Work photos.</p><div className="enquiry" style={{maxWidth:460}}><h3 style={{fontSize:24}}>🌱 Welcome back</h3><p style={{color:'#bbf7d0'}}>Future Farms Agriculture Consultancy Firm</p><form onSubmit={login}><label>Admin password<input type="password" value={pw} onChange={e=>setPw(e.target.value)} required/></label><button className="btn" style={{width:'100%'}}>Login</button><p>{msg}</p></form></div><Link className="back-home" href="/">← Back to Home</Link></div>);
 return(<div className="page"><div className="breadcrumb"><Link href="/">Home</Link> / Admin</div>
-<div style={{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap'}}><h1>{editId?'Edit Photo':'Admin — Upload Photo'}</h1><button className="btn light" onClick={logout}>Logout</button></div>
+<div style={{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap'}}><h1>{editId?'Edit Photo':'Admin — Upload Photo'}</h1><p className="page-intro">Choose <b>Hero Image</b> category for Home page hero slideshow. Other categories go to Our Work.</p><button className="btn light" onClick={logout}>Logout</button></div>
 <div className="card" style={{maxWidth:720}}><form onSubmit={save}>
 <label>Title<input value={f.title} onChange={e=>setF({...f,title:e.target.value})} required/></label>
 <label>Description<textarea value={f.description} onChange={e=>setF({...f,description:e.target.value})}/></label>
 <label>Date<input placeholder="March 2026" value={f.date} onChange={e=>setF({...f,date:e.target.value})}/></label>
-<label>Category<select value={f.category} onChange={e=>setF({...f,category:e.target.value})}><option>Farmer Training</option><option>Field Visits & Advisory</option><option>Cooperatives</option><option>Research & Surveys</option><option>Agroforestry</option></select></label>
+<label>Category<select value={f.category} onChange={e=>setF({...f,category:e.target.value})}><option>Farmer Training</option><option>Field Visits & Advisory</option><option>Cooperatives</option><option>Research & Surveys</option><option>Agroforestry</option><option>Hero Image</option></select></label>
 <label>Photo<input type="file" accept="image/*" onChange={pick}/></label>
 {f.image&&<img src={f.image} style={{width:280,borderRadius:16,marginBottom:12}}/>}<br/>
 <button className="btn">{editId?'Update Photo':'Save to Our Work'}</button>

@@ -1,6 +1,6 @@
 'use client';import Link from 'next/link';import {useEffect,useState} from 'react';
 export default function Page(){const [photos,setPhotos]=useState([]);const [i,setI]=useState(0);
-useEffect(()=>{fetch('/api/works').then(r=>r.json()).then(d=>{if(Array.isArray(d))setPhotos(d.filter(w=>w.image))}).catch(()=>{})},[]);
+useEffect(()=>{fetch('/api/works').then(r=>r.json()).then(d=>{if(Array.isArray(d))const all=d.filter(w=>w.image);const hero=all.filter(w=>w.category==='Hero Image');setPhotos(hero.length?hero:all)}).catch(()=>{})},[]);
 useEffect(()=>{if(photos.length<2)return;const t=setInterval(()=>setI(v=>(v+1)%photos.length),4500);return()=>clearInterval(t)},[photos]);
 return(<div className="page">
 <section className="hero-grid"><div><span className="tag">● FUTURE FARMS AGRICULTURE CONSULTANCY FIRM</span>
