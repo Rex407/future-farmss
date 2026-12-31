@@ -1,0 +1,31 @@
+/* Styles for the sections added on top of the original design (Projects, Team, FAQ) and CMS extras */
+.ff-card{background:var(--cream);border-radius:1.5rem;overflow:hidden;box-shadow:0 6px 24px rgba(20,83,45,.08);border:1px solid var(--line);display:flex;flex-direction:column}
+.ff-cover{width:100%;aspect-ratio:16/10;object-fit:cover}
+.ff-body{padding:1.5rem;display:grid;gap:.6rem;align-content:start}
+.ff-chip{justify-self:start;background:var(--gold);color:#2b2200;font-size:.75rem;font-weight:600;padding:.2rem .7rem;border-radius:999px}
+.ff-meta{font-size:.85rem;color:var(--muted)}
+.ff-thumbs{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.4rem}
+.ff-thumbs img{width:56px;height:56px;object-fit:cover;border-radius:.6rem}
+.ff-person{width:7rem;height:7rem;border-radius:50%;object-fit:cover;margin:0 auto 1rem;display:block;background:var(--leaf-soft)}
+.ff-center{text-align:center;align-items:center}
+.ff-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem;font-size:.9rem;color:var(--leaf);font-weight:600}
+.ff-rate{display:flex;align-items:center;gap:.8rem}
+.ff-avatar{width:3rem;height:3rem;border-radius:50%;object-fit:cover}
+.ff-stars{color:var(--gold);font-size:1.4rem;letter-spacing:.1em}
+.ff-clogo{height:1.5rem;width:auto;display:inline-block;vertical-align:middle;margin-right:.5rem;object-fit:contain}
+.ff-logo-img{width:100%;height:100%;object-fit:contain}
+.ff-maplink{color:var(--leaf);font-weight:600;white-space:nowrap}
+.ff-faq{max-width:48rem;margin:3.5rem auto 0;display:grid;gap:.8rem}
+.ff-faq details{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:1rem 1.25rem}
+.ff-faq summary{cursor:pointer;font-weight:600;color:var(--deep);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.ff-faq summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--leaf)}
+.ff-faq details[open] summary::after{content:"–"}
+.ff-faq details p{margin-top:.8rem;color:var(--muted);line-height:1.7;white-space:pre-line}
+
+/* Header: stays fixed in place at the top; turns into glowing glass once you scroll */
+header[data-safe-area-sticky-top]{position:sticky;top:0!important;z-index:50;transition:background-color .35s ease,box-shadow .35s ease,border-color .35s ease,-webkit-backdrop-filter .35s ease,backdrop-filter .35s ease}
+header[data-safe-area-sticky-top][data-scrolled="true"]{
+  background-color:rgba(253,252,247,.58)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  border-color:rgba(22,163,74,.3)!important;
+  box-shadow:0 0 0 1px rgba(22,163,74,.12),0 10px 34px rgba(22,163,74,.28),0 0 70px rgba(234,179,8,.18)!important}
